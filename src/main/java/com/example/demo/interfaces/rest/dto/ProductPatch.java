@@ -1,4 +1,4 @@
-package com.example.demo.application.dto;
+package com.example.demo.interfaces.rest.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
