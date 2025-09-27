@@ -1,13 +1,11 @@
 package com.example.demo.domain.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -26,14 +24,16 @@ import java.math.BigDecimal;
 public class Product {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(updatable = false, nullable = false)
+    private UUID id;
 
-    @Column(nullable = false, length = 150)
+    @Column(nullable = false)
     @NotBlank
     private String name;
 
-    @Column(nullable = false, length = 500)
+
+    @Column(nullable = false)
     @NotBlank
     private String description;
 
@@ -46,10 +46,16 @@ public class Product {
     @Min(0)
     private Integer stock;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 100)
-    @NotBlank
-    private String category;
+
+    private Category category;
 
     @Column(nullable = false)
     private boolean active;
+
+    public enum Category {
+        DRINK,
+        FOOD
+    }
 }
