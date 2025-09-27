@@ -1,5 +1,6 @@
 package com.example.demo.interfaces.rest.dto;
 
+import com.example.demo.domain.model.Product;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,6 +16,6 @@ public class ProductPatch {
     private String description;
     private BigDecimal price;
     private Integer stock;
-    private String category;
+    private Product.Category category;
     private boolean active;
 }

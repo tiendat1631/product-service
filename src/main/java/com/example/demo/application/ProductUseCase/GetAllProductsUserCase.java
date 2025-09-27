@@ -12,7 +12,7 @@ public class GetAllProductsUserCase {
     private final ProductRepository productRepository;
 
     public List<ProductResponse> getAllProducts(){
-        return productRepository.findByNameIgnoreCase()
+        return productRepository.findAll()
                 .stream()
                 .map(ProductResponse :: fromEntity)
                 .collect(Collectors.toList());
